@@ -171,3 +171,95 @@ footer {
     padding: 40px 15px;
   }
 }
+
+/* Image Compressor */
+
+#imageInput {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+  background: #101827;
+  color: white;
+  border: 1px solid #52647c;
+}
+
+#imagePreviewArea {
+  margin-top: 15px;
+}
+
+#imagePreview {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #101827;
+  margin: 12px 0;
+}
+
+#quality {
+  width: 100%;
+  margin: 12px 0;
+  accent-color: #3988ff;
+}
+
+#compressBtn {
+  width: 100%;
+  margin: 10px 0;
+}
+
+#downloadImage button {
+  width: 100%;
+  background: #16865b;
+}
+
+#imageMessage {
+  color: #65a8ff;
+  overflow-wrap: anywhere;
+}
+
+/* Image Compressor */
+
+#imageInput {
+  display: block;
+  width: 100%;
+  margin: 15px 0;
+  background: #101827;
+  color: white;
+  border: 1px solid #52647c;
+}
+
+#imagePreviewArea {
+  margin-top: 15px;
+}
+
+#imagePreview {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #101827;
+  margin: 12px 0;
+}
+
+#quality {
+  width: 100%;
+  margin: 12px 0;
+  accent-color: #3988ff;
+}
+
+#compressBtn {
+  width: 100%;
+  margin: 10px 0;
+}
+
+#downloadImage button {
+  width: 100%;
+  background: #16865b;
+}
+
+#imageMessage {
+  color: #65a8ff;
+  overflow-wrap: anywhere;
+}

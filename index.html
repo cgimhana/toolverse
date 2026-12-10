@@ -73,18 +73,29 @@
       </div>
     </div>
 
-    <!-- Image Compressor - Coming Soon -->
-    <div class="tool-card" data-tool="image compressor">
-      <h3>Image Compressor</h3>
-      <p>Reduce image file size.</p>
-      <span class="coming-soon">Coming Soon</span>
-    </div>
 
-  </section>
-</main>
+<!-- Image Compressor -->
+<div class="tool-card" data-tool="image compressor">
+  <h3>Image Compressor</h3>
+  <p>Reduce image file size.</p>
 
-<footer>© 2026 ToolVerse</footer>
+  <label for="imageInput">Choose an Image</label>
+  <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
 
-<script src="script.js"></script>
-</body>
-</html>
+  <div id="imagePreviewArea" hidden>
+    <img id="imagePreview" alt="Selected image preview">
+
+    <label for="quality">Image Quality: <strong id="qualityValue">70%</strong></label>
+    <input type="range" id="quality" min="10" max="100" value="70">
+
+    <button id="compressBtn">Compress Image</button>
+
+    <p id="imageInfo"></p>
+
+    <a id="downloadImage" hidden download="toolverse-compressed.webp">
+      <button type="button">Download Image</button>
+    </a>
+  </div>
+
+  <p id="imageMessage" role="status"></p>
+</div>

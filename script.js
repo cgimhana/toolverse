@@ -159,3 +159,137 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+// IMAGE COMPRESSOR
+
+const imageInput = document.getElementById("imageInput");
+const imagePreviewArea = document.getElementById("imagePreviewArea");
+const imagePreview = document.getElementById("imagePreview");
+const qualityInput = document.getElementById("quality");
+const qualityValue = document.getElementById("qualityValue");
+const compressBtn = document.getElementById("compressBtn");
+const imageInfo = document.getElementById("imageInfo");
+const imageMessage = document.getElementById("imageMessage");
+const downloadImage = document.getElementById("downloadImage");
+
+let selectedImage = null;
+let compressedURL = null;
+
+function formatSize(bytes) {
+  if (bytes < 1024) return bytes + " Bytes";
+  if (bytes < 1024 * 1024) {
+    return (bytes / 1024).toFixed(1) + " KB";
+  }
+  return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+// Select image
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+
+  selectedImage = null;
+  imagePreviewArea.hidden = true;
+  imageMessage.textContent = "";
+  imageInfo.textContent = "";
+  downloadImage.hidden = true;
+
+  if (compressedURL) {
+    URL.revokeObjectURL(compressedURL);
+    compressedURL = null;
+  }
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    imageMessage.textContent = "Please select a JPG, PNG or WebP image.";
+    imageInput.value = "";
+    return;
+  }
+
+  selectedImage = file;
+  imagePreview.src = URL.createObjectURL(file);
+  imagePreviewArea.hidden = false;
+
+  imageInfo.textContent = "Original size: " + formatSize(file.size);
+});
+
+// Quality slider
+qualityInput.addEventListener("input", () => {
+  qualityValue.textContent = qualityInput.value + "%";
+});
+
+// Compress image
+compressBtn.addEventListener("click", () => {
+  if (!selectedImage) {
+    imageMessage.textContent = "Please choose an image first.";
+    return;
+  }
+
+  compressBtn.disabled = true;
+  compressBtn.textContent = "Compressing...";
+  imageMessage.textContent = "";
+
+  const img = new Image();
+
+  img.onload = () => {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+
+      const context = canvas.getContext("2d");
+      context.drawImage(img, 0, 0);
+
+      const quality = Number(qualityInput.value) / 100;
+
+      canvas.toBlob(blob => {
+        compressBtn.disabled = false;
+        compressBtn.textContent = "Compress Image";
+
+        if (!blob) {
+          imageMessage.textContent = "Compression failed. Try another image.";
+          return;
+        }
+
+        if (compressedURL) {
+          URL.revokeObjectURL(compressedURL);
+        }
+
+        compressedURL = URL.createObjectURL(blob);
+        downloadImage.href = compressedURL;
+        downloadImage.hidden = false;
+
+        const difference = selectedImage.size - blob.size;
+
+        if (difference > 0) {
+          const percent = (difference / selectedImage.size * 100).toFixed(1);
+
+          imageInfo.textContent =
+            "Original: " + formatSize(selectedImage.size) +
+            " | Compressed: " + formatSize(blob.size) +
+            " | Reduced by: " + percent + "%";
+        } else {
+          imageInfo.textContent =
+            "Original: " + formatSize(selectedImage.size) +
+            " | Compressed: " + formatSize(blob.size) +
+            " | File size did not decrease.";
+        }
+
+        imageMessage.textContent = "Image compression completed!";
+      }, "image/webp", quality);
+
+    } catch (error) {
+      compressBtn.disabled = false;
+      compressBtn.textContent = "Compress Image";
+      imageMessage.textContent = "Something went wrong. Try another image.";
+    }
+  };
+
+  img.onerror = () => {
+    compressBtn.disabled = false;
+    compressBtn.textContent = "Compress Image";
+    imageMessage.textContent = "Could not open this image.";
+  };
+
+  img.src = imagePreview.src;
+});
