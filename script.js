@@ -50,3 +50,85 @@ document.getElementById("clearText").addEventListener("click", () => {
   wordText.value = "";
   wordText.dispatchEvent(new Event("input"));
 });
+
+// Calculator
+const calcDisplay = document.getElementById("calcDisplay");
+
+let firstNumber = null;
+let operator = null;
+let waitingForNumber = false;
+
+document.querySelectorAll("[data-calc]").forEach(button => {
+  button.addEventListener("click", () => {
+    const value = button.dataset.calc;
+
+    if (value === "clear") {
+      calcDisplay.value = "0";
+      firstNumber = null;
+      operator = null;
+      waitingForNumber = false;
+      return;
+    }
+
+    if (value === "delete") {
+      calcDisplay.value =
+        calcDisplay.value.length > 1
+          ? calcDisplay.value.slice(0, -1)
+          : "0";
+      return;
+    }
+
+    if (!isNaN(value)) {
+      if (waitingForNumber || calcDisplay.value === "0") {
+        calcDisplay.value = value;
+        waitingForNumber = false;
+      } else {
+        calcDisplay.value += value;
+      }
+      return;
+    }
+
+    if (value === ".") {
+      if (waitingForNumber) {
+        calcDisplay.value = "0.";
+        waitingForNumber = false;
+      } else if (!calcDisplay.value.includes(".")) {
+        calcDisplay.value += ".";
+      }
+      return;
+    }
+
+    if (value === "equals") {
+      if (operator === null || firstNumber === null) return;
+
+      const secondNumber = Number(calcDisplay.value);
+      let result;
+
+      switch (operator) {
+        case "+": result = firstNumber + secondNumber; break;
+        case "-": result = firstNumber - secondNumber; break;
+        case "*": result = firstNumber * secondNumber; break;
+        case "/":
+          if (secondNumber === 0) {
+            calcDisplay.value = "Cannot divide by zero";
+            firstNumber = null;
+            operator = null;
+            waitingForNumber = true;
+            return;
+          }
+          result = firstNumber / secondNumber;
+          break;
+      }
+
+      calcDisplay.value = String(Number(result.toPrecision(12)));
+      firstNumber = null;
+      operator = null;
+      waitingForNumber = true;
+      return;
+    }
+
+    firstNumber = Number(calcDisplay.value);
+    operator = value;
+    waitingForNumber = true;
+  });
+});

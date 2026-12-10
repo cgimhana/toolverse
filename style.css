@@ -130,3 +130,49 @@ footer {
 #clearText {
   color: #ffffff;
 }
+
+/* Calculator Design */
+
+#calcDisplay {
+  width: 100%;
+  height: 55px;
+  margin: 15px 0;
+  background: #101827;
+  color: #65a8ff;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: right;
+  padding: 10px;
+  border: 1px solid #52647c;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.calc-buttons button {
+  min-height: 48px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #263b59;
+  color: white;
+}
+
+.calc-buttons button:hover {
+  background: #3988ff;
+}
+
+.calc-buttons button[data-calc="equals"] {
+  background: #3988ff;
+  grid-row: span 2;
+}
+
+.calc-buttons button[data-calc="clear"] {
+  background: #d94b4b;
+}
+
+.calc-buttons button[data-calc="0"] {
+  grid-column: span 2;
+}
