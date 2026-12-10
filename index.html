@@ -1,18 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Free online tools in Sinhala and English.">
+  <meta name="description" content="ToolVerse offers free online tools including a word counter, calculator and image compressor.">
   <title>ToolVerse - Free Online Tools</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
 
-<header>
+<header class="header">
   <h1>ToolVerse</h1>
-  <button id="languageBtn">සිංහල</button>
+  <button id="languageBtn" type="button">සිංහල</button>
 </header>
 
 <main>
@@ -24,12 +25,15 @@
 
   <section class="tools">
 
-    <!-- Word Counter -->
+    <!-- WORD COUNTER -->
     <div class="tool-card" data-tool="word counter">
       <h3 id="wordTitle">Word Counter</h3>
       <p id="wordDescription">Count words and characters.</p>
 
-      <textarea id="wordText" placeholder="Type or paste your text here..."></textarea>
+      <textarea
+        id="wordText"
+        placeholder="Type or paste your text here..."
+      ></textarea>
 
       <div class="counter">
         <p>Words: <strong id="wordCount">0</strong></p>
@@ -37,13 +41,13 @@
         <p>No Spaces: <strong id="noSpaceCount">0</strong></p>
       </div>
 
-      <button id="clearText">Clear Text</button>
+      <button id="clearText" type="button">Clear Text</button>
     </div>
 
-    <!-- Calculator -->
+    <!-- CALCULATOR -->
     <div class="tool-card" data-tool="calculator">
-      <h3>Calculator</h3>
-      <p>Calculate numbers easily.</p>
+      <h3 id="calcTitle">Calculator</h3>
+      <p id="calcDescription">Calculate numbers easily.</p>
 
       <input id="calcDisplay" value="0" readonly>
 
@@ -66,36 +70,69 @@
         <button data-calc="1">1</button>
         <button data-calc="2">2</button>
         <button data-calc="3">3</button>
-        <button data-calc="equals">=</button>
+        <button data-calc="equals" class="equals">=</button>
 
-        <button data-calc="0">0</button>
+        <button data-calc="0" class="zero">0</button>
         <button data-calc=".">.</button>
       </div>
     </div>
 
+    <!-- IMAGE COMPRESSOR -->
+    <div class="tool-card" data-tool="image compressor">
+      <h3 id="imageTitle">Image Compressor</h3>
+      <p id="imageDescription">Reduce image file size.</p>
 
-<!-- Image Compressor -->
-<div class="tool-card" data-tool="image compressor">
-  <h3>Image Compressor</h3>
-  <p>Reduce image file size.</p>
+      <label for="imageInput">Choose an Image</label>
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/jpeg,image/png,image/webp"
+      >
 
-  <label for="imageInput">Choose an Image</label>
-  <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+      <div id="imagePreviewArea" hidden>
+        <img id="imagePreview" alt="Selected image preview">
 
-  <div id="imagePreviewArea" hidden>
-    <img id="imagePreview" alt="Selected image preview">
+        <label for="quality">
+          Image Quality:
+          <strong id="qualityValue">70%</strong>
+        </label>
 
-    <label for="quality">Image Quality: <strong id="qualityValue">70%</strong></label>
-    <input type="range" id="quality" min="10" max="100" value="70">
+        <input
+          type="range"
+          id="quality"
+          min="10"
+          max="100"
+          value="70"
+        >
 
-    <button id="compressBtn">Compress Image</button>
+        <button id="compressBtn" type="button">
+          Compress Image
+        </button>
 
-    <p id="imageInfo"></p>
+        <p id="imageInfo"></p>
 
-    <a id="downloadImage" hidden download="toolverse-compressed.webp">
-      <button type="button">Download Image</button>
-    </a>
-  </div>
+        <a
+          id="downloadImage"
+          hidden
+          download="toolverse-compressed.webp"
+        >
+          <button type="button" class="download-btn">
+            Download Image
+          </button>
+        </a>
+      </div>
 
-  <p id="imageMessage" role="status"></p>
-</div>
+      <p id="imageMessage" role="status"></p>
+    </div>
+
+    <p id="noResults" hidden>No tools found.</p>
+
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 ToolVerse. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
