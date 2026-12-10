@@ -115,3 +115,18 @@ footer {
     padding: 40px 15px;
   }
 }
+
+/* Word Counter text colors */
+.counter p {
+  color: #ffffff;
+  background: #263b59;
+  font-weight: bold;
+}
+
+.counter strong {
+  color: #65a8ff;
+}
+
+#clearText {
+  color: #ffffff;
+}
