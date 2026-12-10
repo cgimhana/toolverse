@@ -9,76 +9,82 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>ToolVerse</h1>
-    <button id="languageBtn">සිංහල</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h2 id="heading">All Your Tools in One Place</h2>
-      <p id="description">Free online tools for everyone.</p>
-      <input id="search" type="search" placeholder="Search tools...">
-    </section>
+<header>
+  <h1>ToolVerse</h1>
+  <button id="languageBtn">සිංහල</button>
+</header>
 
-    <section class="tools">
-      <div class="tool-card">
-        <h3>Image Compressor</h3>
-        <p>Reduce image file size.</p>
+<main>
+  <section class="hero">
+    <h2 id="heading">All Your Tools in One Place</h2>
+    <p id="description">Free online tools for everyone.</p>
+    <input id="search" type="search" placeholder="Search tools...">
+  </section>
+
+  <section class="tools">
+
+    <!-- Word Counter -->
+    <div class="tool-card" data-tool="word counter">
+      <h3 id="wordTitle">Word Counter</h3>
+      <p id="wordDescription">Count words and characters.</p>
+
+      <textarea id="wordText" placeholder="Type or paste your text here..."></textarea>
+
+      <div class="counter">
+        <p>Words: <strong id="wordCount">0</strong></p>
+        <p>Characters: <strong id="charCount">0</strong></p>
+        <p>No Spaces: <strong id="noSpaceCount">0</strong></p>
       </div>
 
-      <div class="tool-card">
-        <h3>Word Counter</h3>
-        <p>Count words and characters.</p>
-        <textarea id="wordText" placeholder="Type or paste your text here..."></textarea>
-        <div class="counter">
-          <p>Words: <strong id="wordCount">0</strong></p>
-          <p>Characters: <strong id="charCount">0</strong></p>
-          <p>Characters without spaces: <strong id="noSpaceCount">0</strong></p>
-        </div>
-        <button id="clearText">Clear Text</button>
-      </div>
+      <button id="clearText">Clear Text</button>
+    </div>
 
-      <div class="tool-card">
-        <h3>Calculator</h3>
-        <p>Calculate numbers easily.</p>
-      </div>
-    </section>
-  </main>
+    <!-- Calculator -->
+    <div class="tool-card" data-tool="calculator">
+      <h3>Calculator</h3>
+      <p>Calculate numbers easily.</p>
 
-  <footer>© 2026 ToolVerse</footer>
-  <script src="script.js"></script>
+      <input id="calcDisplay" value="0" readonly>
+
+      <div class="calc-buttons">
+        <button data-calc="clear">C</button>
+        <button data-calc="delete">DEL</button>
+        <button data-calc="/">÷</button>
+        <button data-calc="*">×</button>
+
+        <button data-calc="7">7</button>
+        <button data-calc="8">8</button>
+        <button data-calc="9">9</button>
+        <button data-calc="-">−</button>
+
+        <button data-calc="4">4</button>
+        <button data-calc="5">5</button>
+        <button data-calc="6">6</button>
+        <button data-calc="+">+</button>
+
+        <button data-calc="1">1</button>
+        <button data-calc="2">2</button>
+        <button data-calc="3">3</button>
+        <button data-calc="equals">=</button>
+
+        <button data-calc="0">0</button>
+        <button data-calc=".">.</button>
+      </div>
+    </div>
+
+    <!-- Image Compressor - Coming Soon -->
+    <div class="tool-card" data-tool="image compressor">
+      <h3>Image Compressor</h3>
+      <p>Reduce image file size.</p>
+      <span class="coming-soon">Coming Soon</span>
+    </div>
+
+  </section>
+</main>
+
+<footer>© 2026 ToolVerse</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
-
-<div class="tool-card">
-  <h3>Calculator</h3>
-  <p>Calculate numbers easily.</p>
-
-  <input type="text" id="calcDisplay" value="0" readonly>
-
-  <div class="calc-buttons">
-    <button data-calc="clear">C</button>
-    <button data-calc="delete">DEL</button>
-    <button data-calc="/">÷</button>
-    <button data-calc="*">×</button>
-
-    <button data-calc="7">7</button>
-    <button data-calc="8">8</button>
-    <button data-calc="9">9</button>
-    <button data-calc="-">−</button>
-
-    <button data-calc="4">4</button>
-    <button data-calc="5">5</button>
-    <button data-calc="6">6</button>
-    <button data-calc="+">+</button>
-
-    <button data-calc="1">1</button>
-    <button data-calc="2">2</button>
-    <button data-calc="3">3</button>
-    <button data-calc="equals">=</button>
-
-    <button data-calc="0">0</button>
-    <button data-calc=".">.</button>
-  </div>
-</div>

@@ -1,134 +1,161 @@
 
-const languageBtn = document.getElementById("languageBtn");
-let sinhala = false;
+document.addEventListener("DOMContentLoaded", () => {
 
-languageBtn.addEventListener("click", () => {
-  sinhala = !sinhala;
+  // LANGUAGE BUTTON
+  let sinhala = false;
 
-  document.getElementById("heading").textContent =
-    sinhala ? "ඔබගේ සියලුම Tools එකම තැනකින්" :
-    "All Your Tools in One Place";
+  document.getElementById("languageBtn").addEventListener("click", () => {
+    sinhala = !sinhala;
 
-  document.getElementById("description").textContent =
-    sinhala ? "සියලු දෙනාටම නොමිලේ Online Tools." :
-    "Free online tools for everyone.";
+    document.getElementById("heading").textContent =
+      sinhala ? "ඔබගේ සියලුම Tools එකම තැනකින්" :
+      "All Your Tools in One Place";
 
-  languageBtn.textContent = sinhala ? "English" : "සිංහල";
-});
+    document.getElementById("description").textContent =
+      sinhala ? "සියලු දෙනාටම නොමිලේ Online Tools." :
+      "Free online tools for everyone.";
 
-// Search tools
-const search = document.getElementById("search");
+    document.getElementById("wordTitle").textContent =
+      sinhala ? "වචන ගණකය" : "Word Counter";
 
-search.addEventListener("input", () => {
-  const query = search.value.toLowerCase();
+    document.getElementById("wordDescription").textContent =
+      sinhala ? "වචන සහ අකුරු ගණන් කරන්න." :
+      "Count words and characters.";
 
-  document.querySelectorAll(".tool-card").forEach(card => {
-    card.style.display =
-      card.textContent.toLowerCase().includes(query)
-      ? "block" : "none";
+    document.getElementById("search").placeholder =
+      sinhala ? "Tools සොයන්න..." : "Search tools...";
+
+    document.getElementById("wordText").placeholder =
+      sinhala ? "මෙතැන ඔබගේ Text එක ලියන්න..." :
+      "Type or paste your text here...";
+
+    document.getElementById("clearText").textContent =
+      sinhala ? "මකන්න" : "Clear Text";
+
+    document.getElementById("languageBtn").textContent =
+      sinhala ? "English" : "සිංහල";
   });
-});
 
-// Word Counter
-const wordText = document.getElementById("wordText");
+  // SEARCH
+  document.getElementById("search").addEventListener("input", function () {
+    const query = this.value.toLowerCase();
 
-wordText.addEventListener("input", () => {
-  const text = wordText.value;
+    document.querySelectorAll(".tool-card").forEach(card => {
+      card.style.display =
+        card.textContent.toLowerCase().includes(query)
+        ? "block" : "none";
+    });
+  });
 
-  const words = text.trim()
-    ? text.trim().split(/\s+/).length
-    : 0;
+  // WORD COUNTER
+  const wordText = document.getElementById("wordText");
 
-  document.getElementById("wordCount").textContent = words;
-  document.getElementById("charCount").textContent = text.length;
-  document.getElementById("noSpaceCount").textContent =
-    text.replace(/\s/g, "").length;
-});
+  function updateCounter() {
+    const text = wordText.value;
 
-// Clear button
-document.getElementById("clearText").addEventListener("click", () => {
-  wordText.value = "";
-  wordText.dispatchEvent(new Event("input"));
-});
+    const words = text.trim()
+      ? text.trim().split(/\s+/u).length
+      : 0;
 
-// Calculator
-const calcDisplay = document.getElementById("calcDisplay");
+    document.getElementById("wordCount").textContent = words;
+    document.getElementById("charCount").textContent = text.length;
+    document.getElementById("noSpaceCount").textContent =
+      text.replace(/\s/g, "").length;
+  }
 
-let firstNumber = null;
-let operator = null;
-let waitingForNumber = false;
+  wordText.addEventListener("input", updateCounter);
 
-document.querySelectorAll("[data-calc]").forEach(button => {
-  button.addEventListener("click", () => {
-    const value = button.dataset.calc;
+  document.getElementById("clearText").addEventListener("click", () => {
+    wordText.value = "";
+    updateCounter();
+  });
 
-    if (value === "clear") {
-      calcDisplay.value = "0";
-      firstNumber = null;
-      operator = null;
-      waitingForNumber = false;
-      return;
-    }
+  // CALCULATOR
+  const display = document.getElementById("calcDisplay");
 
-    if (value === "delete") {
-      calcDisplay.value =
-        calcDisplay.value.length > 1
-          ? calcDisplay.value.slice(0, -1)
-          : "0";
-      return;
-    }
+  let firstNumber = null;
+  let operator = null;
+  let waitingForNumber = false;
 
-    if (!isNaN(value)) {
-      if (waitingForNumber || calcDisplay.value === "0") {
-        calcDisplay.value = value;
+  document.querySelectorAll("[data-calc]").forEach(button => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.calc;
+
+      if (value === "clear") {
+        display.value = "0";
+        firstNumber = null;
+        operator = null;
         waitingForNumber = false;
-      } else {
-        calcDisplay.value += value;
-      }
-      return;
-    }
-
-    if (value === ".") {
-      if (waitingForNumber) {
-        calcDisplay.value = "0.";
-        waitingForNumber = false;
-      } else if (!calcDisplay.value.includes(".")) {
-        calcDisplay.value += ".";
-      }
-      return;
-    }
-
-    if (value === "equals") {
-      if (operator === null || firstNumber === null) return;
-
-      const secondNumber = Number(calcDisplay.value);
-      let result;
-
-      switch (operator) {
-        case "+": result = firstNumber + secondNumber; break;
-        case "-": result = firstNumber - secondNumber; break;
-        case "*": result = firstNumber * secondNumber; break;
-        case "/":
-          if (secondNumber === 0) {
-            calcDisplay.value = "Cannot divide by zero";
-            firstNumber = null;
-            operator = null;
-            waitingForNumber = true;
-            return;
-          }
-          result = firstNumber / secondNumber;
-          break;
+        return;
       }
 
-      calcDisplay.value = String(Number(result.toPrecision(12)));
-      firstNumber = null;
-      operator = null;
+      if (value === "delete") {
+        if (!waitingForNumber) {
+          display.value = display.value.length > 1
+            ? display.value.slice(0, -1) : "0";
+        }
+        return;
+      }
+
+      if (/^\d$/.test(value)) {
+        if (waitingForNumber || display.value === "0") {
+          display.value = value;
+          waitingForNumber = false;
+        } else {
+          display.value += value;
+        }
+        return;
+      }
+
+      if (value === ".") {
+        if (waitingForNumber) {
+          display.value = "0.";
+          waitingForNumber = false;
+        } else if (!display.value.includes(".")) {
+          display.value += ".";
+        }
+        return;
+      }
+
+      if (value === "equals") {
+        if (operator === null || firstNumber === null) return;
+
+        const secondNumber = Number(display.value);
+        let result;
+
+        switch (operator) {
+          case "+":
+            result = firstNumber + secondNumber;
+            break;
+          case "-":
+            result = firstNumber - secondNumber;
+            break;
+          case "*":
+            result = firstNumber * secondNumber;
+            break;
+          case "/":
+            if (secondNumber === 0) {
+              display.value = "Cannot divide by zero";
+              firstNumber = null;
+              operator = null;
+              waitingForNumber = true;
+              return;
+            }
+            result = firstNumber / secondNumber;
+            break;
+        }
+
+        display.value = String(Number(result.toPrecision(12)));
+        firstNumber = null;
+        operator = null;
+        waitingForNumber = true;
+        return;
+      }
+
+      firstNumber = Number(display.value);
+      operator = value;
       waitingForNumber = true;
-      return;
-    }
-
-    firstNumber = Number(calcDisplay.value);
-    operator = value;
-    waitingForNumber = true;
+    });
   });
+
 });
